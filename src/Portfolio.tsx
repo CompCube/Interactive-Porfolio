@@ -513,6 +513,12 @@ export const PLANETS=[
           {label:"Particle System",src:gh("vfx/waterfall/breakdown/04-particle-system.png"),bg:"radial-gradient(ellipse at 55% 55%,#040e16,#020810)",caption:"Splash and fog are handled through a lightweight Particle System composed of **1000 quad particles**, built in **VFX Graph** rather than the legacy Shuriken system for better performance on mobile. Each particle uses the splash shader's noise-based alpha clip for a soft dissolving edge, while the whole system stays intentionally simple to limit overdraw in areas with heavy particle overlap."},
         ],videoId:null},
       ]},
+    {id:"alien-ball",label:"Alien Ball",icon:"🟢",orbitRadius:5.4,orbitSpeed:.006,startAngle:5.4,inclination:.2,radius:.24,
+      type:"Procedural VFX",status:"FH Salzburg · Houdini",devPct:null,
+      desc:"A procedural VFX piece made in Houdini for a university assignment: model an object, texture it and simulate it. Glass-like shells rotate around a glowing core, breaking apart and re-forming while their materials shift, with particles drifting off the surface. The piece ends with a dissolve simulation. Rendered in Karma.",
+      tags:["Houdini","Karma","Procedural","Simulation","VFX"],
+      features:["Modelled, textured and simulated in Houdini","Procedural shell layers rotating around a glowing core","Animated material transitions","Particles emitted from the surface","Dissolve simulation at the end","Rendered in Karma"],
+      imgs:[{label:"Alien Ball",src:"https://img.youtube.com/vi/SND4QEG-40E/maxresdefault.jpg",bg:"radial-gradient(ellipse at 50% 45%,#0c1a06,#050a03)"}],videoId:"SND4QEG-40E",thumbnail:"https://img.youtube.com/vi/SND4QEG-40E/maxresdefault.jpg"},
   ]},
   {id:"tools",label:"Tools",icon:"🔧",hex:"#B161E5",orbitRadius:40,orbitSpeed:.0012,startAngle:4.5,radius:.8,desc:"Custom Unity editor tools.",moons:[
     {id:"scatter-tool",label:"Replacement & Scatter Tool",icon:"🔧",orbitRadius:2.42,orbitSpeed:.012,startAngle:2,inclination:-.28,radius:.26,hex:"#9099e2",
@@ -1420,6 +1426,7 @@ function ProjectPanel({project,onClose}){
   };
   const TagsRow=()=><div style={{display:"flex",flexWrap:"wrap",gap:".38rem"}}>{project.tags.map(t=><T key={t} t={t}/>)}</div>;
   const WishlistBtn=({c=pC})=>{
+    if(!project.cta)return null;
     const href=project.ctaHref||"#";const isExt=href.startsWith("http")||href.startsWith("/");
     const lp=isExt?{href,target:"_blank",rel:"noopener noreferrer"}:{href:"#",onClick:e=>e.preventDefault()};
     return(<a {...lp} className="pf-btn" style={{display:"block",textAlign:"center",padding:".85rem",background:`${c}22`,border:`1px solid ${c}66`,borderRadius:"10px",color:c,textDecoration:"none",fontSize:".9rem",fontWeight:600,transition:"filter .2s"}}>{project.cta}</a>);
