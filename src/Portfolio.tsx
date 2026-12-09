@@ -687,6 +687,7 @@ html,body,#root{overflow-x:hidden;overflow-x:clip}
 @media(min-width:2200px) and (min-height:1150px){.big-scale{zoom:1.3;--bz:1.3}}
 @media(min-width:2500px) and (min-height:1250px){.big-scale{zoom:1.4;--bz:1.4}}
 @media(max-width:860px){.feat-grid{grid-template-columns:1fr!important}}
+@media(max-width:860px){.feat-intro{text-align:center}.feat-intro>p{margin-left:auto!important;margin-right:auto!important}.feat-intro>div{justify-content:center}}
 @media(max-width:700px){
   .hero-grid{grid-template-columns:1fr!important;justify-items:center}
   .hero-photo{max-width:220px;margin:0 auto!important}

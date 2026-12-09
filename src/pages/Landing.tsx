@@ -215,7 +215,7 @@ export default function Landing() {
                       boxShadow: `0 0 30px ${c}33`,
                     }}
                   >
-                    Explore Portfolio
+                    Explore 3D Portfolio
                   </button>
                   <button
                     onClick={() => navigate("/contact")}
@@ -302,7 +302,7 @@ export default function Landing() {
             }}
             className="feat-grid"
           >
-            <div style={{ position: "relative", zIndex: 1 }}>
+            <div className="feat-intro" style={{ position: "relative", zIndex: 1 }}>
               <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 700, color: "#e8e8f0", margin: "0 0 1rem", lineHeight: 1.2 }}>
                 Featured <span style={{ color: c }}>projects</span>
               </h2>
@@ -327,7 +327,7 @@ export default function Landing() {
                     boxShadow: `0 0 30px ${c}33`,
                   }}
                 >
-                  Explore Portfolio
+                  Explore 3D Portfolio
                 </button>
                 <button
                   onClick={() => navigate("/work")}
