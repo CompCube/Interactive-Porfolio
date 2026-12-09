@@ -1769,16 +1769,32 @@ function useMedia(q){
 }
 // Phone layout for the landing page: a row of cards you swipe with your finger, the next one peeking in.
 function SwipeCarousel({items,onOpen}){
-  const ref=useRef(null);
+  // The cards are rendered three times in a row. We always keep the scroll inside the middle copy:
+  // when a swipe settles in the first or last copy, we jump by one copy's width, which looks identical,
+  // so the row never runs out in either direction.
+  const ref=useRef(null),idle=useRef(null);
+  const n=items.length,loop=[...items,...items,...items];
   const[idx,setIdx]=useState(0);
-  const onScroll=()=>{const el=ref.current;if(!el)return;const cards=[...el.children];const mid=el.scrollLeft+el.clientWidth/2;
-    let best=0,bd=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i;}});setIdx(best);};
-  const goTo=i=>{const el=ref.current,c=el?.children[i];if(!c)return;el.scrollTo({left:c.offsetLeft-(el.clientWidth-c.offsetWidth)/2,behavior:"smooth"});};
+  const leftFor=(el,c)=>c.offsetLeft-(el.clientWidth-c.offsetWidth)/2;
+  const nearest=el=>{const mid=el.scrollLeft+el.clientWidth/2;let best=0,bd=Infinity;
+    [...el.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i;}});return best;};
+  // Start on the first project of the middle copy, and keep it there while the layout settles
+  // (fonts, images, the reveal animation) until the visitor touches the row.
+  const touched=useRef(false);
+  useEffect(()=>{const el=ref.current;if(!el)return;
+    const place=()=>{if(!touched.current)el.scrollLeft=leftFor(el,el.children[n]);};
+    place();const ro=new ResizeObserver(place);ro.observe(el);[...el.children].forEach(c=>ro.observe(c));
+    const t=setTimeout(place,600);return()=>{ro.disconnect();clearTimeout(t);};},[n]);
+  const recenter=()=>{const el=ref.current;if(!el)return;const i=nearest(el);
+    if(i<n||i>=2*n){const span=el.children[n].offsetLeft-el.children[0].offsetLeft;el.scrollLeft+=i<n?span:-span;}};
+  const onScroll=()=>{const el=ref.current;if(!el)return;setIdx(nearest(el)%n);clearTimeout(idle.current);idle.current=setTimeout(recenter,140);};
+  useEffect(()=>()=>clearTimeout(idle.current),[]);
+  const goTo=i=>{const el=ref.current;if(!el)return;const cur=nearest(el),base=cur-(cur%n);el.scrollTo({left:leftFor(el,el.children[base+i]),behavior:"smooth"});};
   return(<div style={{margin:"0 calc(50% - 50vw)"}}>
-    <div ref={ref} onScroll={onScroll} className="swipe-row" style={{display:"flex",gap:"12px",overflowX:"auto",scrollSnapType:"x mandatory",overscrollBehaviorX:"contain",padding:"4px 9vw 12px",scrollPaddingInline:"9vw",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
-      {items.map(m=>{
+    <div ref={ref} onScroll={onScroll} onPointerDown={()=>{touched.current=true;}} onTouchStart={()=>{touched.current=true;}} className="swipe-row" style={{position:"relative",display:"flex",gap:"12px",overflowX:"auto",scrollSnapType:"x mandatory",overscrollBehaviorX:"contain",padding:"4px 9vw 12px",scrollPaddingInline:"9vw",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+      {loop.map((m,k)=>{
         const thumb=m.thumbnail||m.imgs?.[0]?.src||m.categories?.[0]?.imgs?.[0]?.src||m.categories?.[0]?.subcategories?.[0]?.imgs?.[0]?.src||null;
-        return(<button key={m.id} onClick={()=>onOpen(m)} aria-label={`Open ${m.label}`} style={{flex:"0 0 82vw",maxWidth:360,scrollSnapAlign:"center",textAlign:"left",background:"rgba(12,12,22,.96)",border:`1px solid ${m.catHex}44`,borderRadius:"18px",overflow:"hidden",padding:0,cursor:"pointer",display:"flex",flexDirection:"column"}}>
+        return(<button key={k} onClick={()=>onOpen(m)} aria-label={`Open ${m.label}`} tabIndex={k>=n&&k<2*n?0:-1} aria-hidden={k>=n&&k<2*n?undefined:true} style={{flex:"0 0 82vw",maxWidth:360,scrollSnapAlign:"center",textAlign:"left",background:"rgba(12,12,22,.96)",border:`1px solid ${m.catHex}44`,borderRadius:"18px",overflow:"hidden",padding:0,cursor:"pointer",display:"flex",flexDirection:"column"}}>
           <div style={{width:"100%",aspectRatio:"16/10",background:"rgba(255,255,255,.04)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
             {thumb?<img src={thumb} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:"2.2rem"}}>{m.icon}</span>}
           </div>
