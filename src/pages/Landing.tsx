@@ -349,7 +349,7 @@ export default function Landing() {
               </div>
             </div>
             <div style={{ position: "relative", zIndex: 1 }}>
-              <FeaturedCarousel onOpen={(m: { id: string }) => navigate(`/work/${m.id}`)} />
+              <FeaturedCarousel swipeOnMobile onOpen={(m: { id: string }) => navigate(`/work/${m.id}`)} />
             </div>
           </div>
         </SecReveal>
