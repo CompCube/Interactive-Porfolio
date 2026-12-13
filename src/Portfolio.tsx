@@ -1847,7 +1847,7 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
         const thumb=m.thumbnail||m.imgs?.[0]?.src||m.categories?.[0]?.imgs?.[0]?.src||m.categories?.[0]?.subcategories?.[0]?.imgs?.[0]?.src||null;
         const style=reduce
           ? {opacity:center?1:0,pointerEvents:center?"auto":"none",transform:"none"}
-          : {transform:`translateX(${off*CF.sideX}%) scale(${center?1:Math.pow(CF.sideScale,abs)}) rotateY(${-off*CF.sideRot}deg) `,
+          : {transform:`translateX(${abs<=1?off*CF.sideX:Math.sign(off)*CF.sideX*.45}%) translateY(${hovered?-14:0}px) scale(${center?1:abs===1?CF.sideScale*(hovered?1.05:1):.68})`,
              opacity:center?1:abs===1?CF.sideOp:CF.farOp,
              zIndex:20-abs,
              pointerEvents:abs>1?"none":"auto",
