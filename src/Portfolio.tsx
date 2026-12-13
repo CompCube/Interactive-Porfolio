@@ -1580,7 +1580,7 @@ const patFor=(id,c)=>PATTERNS[id]?{backgroundImage:PATTERNS[id](c),backgroundSiz
 
 const FEATURED_IDS=["hollow-end","careerpilot-ai","magic-barrier","scatter-tool","waterfall"];
 const ALL_PROJECTS_ORDER=["hollow-end","magic-barrier","careerpilot-ai","subway-modular-kit","waterfall","scatter-tool"];
-const CF={sideScale:.82,sideX:44,sideRot:26,sideOp:.45,farOp:.34};
+const CF={sideScale:.86,sideX:54,sideRot:0,sideOp:1,farOp:0};
 const featuredProjects=()=>FEATURED_IDS.map(id=>{
   for(const p of PLANETS){const m=p.moons.find(x=>x.id===id);if(m)return{...m,catLabel:p.label,catHex:p.hex,catId:p.id};}
   return null;
@@ -1805,6 +1805,7 @@ function SwipeCarousel({items,onOpen}){
             <div style={{fontSize:".8rem",color:TK.tx.mid,lineHeight:1.55,marginBottom:".8rem",display:"-webkit-box",WebkitLineClamp:4,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.cardDesc||m.desc||m.type}</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:".3rem"}}>
               {(m.tags||[]).slice(0,3).map(tg=><span key={tg} style={{fontSize:".6rem",padding:".18rem .5rem",background:`${m.catHex}18`,border:`1px solid ${m.catHex}38`,borderRadius:"5px",color:m.catHex,fontFamily:TK.mono}}>{tg}</span>)}
+              {(m.tags||[]).length>3&&<span style={{fontSize:".6rem",padding:".18rem .5rem",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.14)",borderRadius:"5px",color:TK.tx.mid,fontFamily:TK.mono}}>+{m.tags.length-3}</span>}
             </div>
           </div>
         </button>);
@@ -1836,9 +1837,9 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
     go(d>0?1:-1);
     setTimeout(()=>{wheelLock.current=false;},420);
   };
-  const cardW=big?"clamp(280px,42vw,460px)":"clamp(200px,26vw,300px)";
+  const cardW=big?"clamp(280px,42vw,460px)":"clamp(250px,22vw,360px)";
   return(<div style={{position:"relative",width:"100%"}}>
-    <div onWheel={onWheel} style={{position:"relative",height:big?"clamp(430px,58vh,540px)":"clamp(351px,45vh,423px)",margin:"0 max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"hidden",boxSizing:"border-box"}}>
+    <div onWheel={onWheel} style={{position:"relative",height:big?"clamp(430px,58vh,540px)":"clamp(430px,52vh,520px)",margin:"0 max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"hidden",boxSizing:"border-box"}}>
       {items.map((m,i)=>{
         let off=i-idx;if(off>n/2)off-=n;if(off<-n/2)off+=n;
         const abs=Math.abs(off),center=off===0;
@@ -1846,13 +1847,12 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
         const thumb=m.thumbnail||m.imgs?.[0]?.src||m.categories?.[0]?.imgs?.[0]?.src||m.categories?.[0]?.subcategories?.[0]?.imgs?.[0]?.src||null;
         const style=reduce
           ? {opacity:center?1:0,pointerEvents:center?"auto":"none",transform:"none"}
-          : {transform:`translateX(${off*CF.sideX}%) scale(${center?1:Math.pow(CF.sideScale,abs)*(hovered?1.08:1)}) rotateY(${-off*CF.sideRot}deg) translateY(${hovered?-8:0}px)`,
-             opacity:center?1:hovered?.85:abs===1?CF.sideOp:CF.farOp,
+          : {transform:`translateX(${off*CF.sideX}%) scale(${center?1:Math.pow(CF.sideScale,abs)}) rotateY(${-off*CF.sideRot}deg) `,
+             opacity:center?1:abs===1?CF.sideOp:CF.farOp,
              zIndex:20-abs,
              pointerEvents:abs>1?"none":"auto",
-             filter:center?"none":`blur(${hovered?0:abs*0.9}px)`};
-        return(<button key={m.id} onClick={()=>center?onOpen(m):setIdx(i)} onMouseEnter={()=>setHoverIdx(i)} onMouseLeave={()=>setHoverIdx(h=>h===i?null:h)} aria-label={center?`Open ${m.label}`:`Show ${m.label}`} style={{position:"absolute",width:cardW,textAlign:"left",background:"rgba(12,12,22,.96)",border:`1px solid ${m.catHex}${hovered?"88":"44"}`,borderRadius:"18px",overflow:"hidden",cursor:"pointer",padding:0,boxShadow:center?`0 30px 70px rgba(0,0,0,.7),0 0 40px ${m.catHex}1f`:hovered?`0 20px 50px rgba(0,0,0,.65),0 0 30px ${m.catHex}2a`:"0 16px 40px rgba(0,0,0,.6)",transition:"transform .4s cubic-bezier(.2,.9,.3,1),opacity .35s ease,filter .35s ease,box-shadow .35s ease,border-color .35s ease",...style}}>
-          <div style={{height:4,background:`linear-gradient(90deg,${m.catHex},${m.catHex}55)`}}/>
+             filter:"none"};
+        return(<button key={m.id} onClick={()=>center?onOpen(m):setIdx(i)} onMouseEnter={()=>setHoverIdx(i)} onMouseLeave={()=>setHoverIdx(h=>h===i?null:h)} aria-label={center?`Open ${m.label}`:`Show ${m.label}`} style={{position:"absolute",width:cardW,textAlign:"left",background:"#0d0d18",border:`1px solid ${m.catHex}${hovered?"88":"44"}`,borderRadius:"18px",overflow:"hidden",cursor:"pointer",padding:0,boxShadow:hovered?`0 20px 50px rgba(0,0,0,.6),0 0 0 1px ${m.catHex}88,0 0 28px ${m.catHex}40`:center?"0 30px 70px rgba(0,0,0,.7)":"0 16px 40px rgba(0,0,0,.6)",transition:"transform .28s cubic-bezier(.2,.9,.3,1),opacity .25s ease,box-shadow .2s ease,border-color .2s ease",...style}}>
           <div style={{width:"100%",aspectRatio:"16/10",background:"rgba(255,255,255,.04)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
             {thumb?<img src={thumb} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:"2.2rem"}}>{m.icon}</span>}
           </div>
@@ -1861,7 +1861,8 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
             <div style={{fontSize:big?"1.1rem":".98rem",fontWeight:700,color:"#e8e8f0",marginBottom:".45rem"}}>{m.label}</div>
             <div style={{fontSize:".76rem",color:TK.tx.mid,lineHeight:1.55,marginBottom:".8rem",display:"-webkit-box",WebkitLineClamp:4,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.cardDesc||m.desc||m.type}</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:".3rem"}}>
-              {(m.tags||[]).slice(0,4).map(tg=><span key={tg} style={{fontSize:".58rem",padding:".18rem .5rem",background:`${m.catHex}18`,border:`1px solid ${m.catHex}38`,borderRadius:"5px",color:m.catHex,fontFamily:TK.mono}}>{tg}</span>)}
+              {(m.tags||[]).slice(0,3).map(tg=><span key={tg} style={{fontSize:".58rem",padding:".18rem .5rem",background:`${m.catHex}18`,border:`1px solid ${m.catHex}38`,borderRadius:"5px",color:m.catHex,fontFamily:TK.mono}}>{tg}</span>)}
+              {(m.tags||[]).length>3&&<span style={{fontSize:".58rem",padding:".18rem .5rem",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.14)",borderRadius:"5px",color:TK.tx.mid,fontFamily:TK.mono}}>+{m.tags.length-3}</span>}
             </div>
           </div>
         </button>);
@@ -1872,6 +1873,7 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
     <div style={{display:"flex",gap:".45rem",justifyContent:"center",marginTop:"1rem"}}>
       {items.map((m,i)=><button key={m.id} onClick={()=>setIdx(i)} aria-label={`Go to ${m.label}`} style={{width:i===idx?22:7,height:7,borderRadius:"100px",background:i===idx?m.catHex:"rgba(255,255,255,.22)",border:"none",cursor:"pointer",transition:"all .3s",padding:0}}/>)}
     </div>
+    <p style={{textAlign:"center",fontSize:".72rem",color:"rgba(232,232,240,.45)",margin:".8rem 0 0"}}>Click a project to see more details</p>
   </div>);
 }
 
