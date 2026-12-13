@@ -707,8 +707,8 @@ html,body,#root{overflow-x:hidden;overflow-x:clip}
 @media(max-width:560px){.about-info-grid{grid-template-columns:1fr!important}}
 @media(max-width:640px){.hdr-nav-desktop{display:none!important}.hdr-burger{display:flex!important;align-items:center;justify-content:center}.status-bar-chrome,.planet-nav-chrome{display:none!important}}
 @keyframes shimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
-.qn-item{transition:transform .34s cubic-bezier(.2,.9,.3,1),border-color .28s ease,box-shadow .34s ease!important}
-.qn-item:hover{transform:translateY(-7px)}
+.qn-item{transition:transform .25s cubic-bezier(.2,.9,.3,1),border-color .2s ease,box-shadow .25s ease!important}
+.qn-item:hover{transform:scale(1.025)}
 .qn-item img{transition:transform .55s cubic-bezier(.2,.9,.3,1)}
 .qn-item:hover img{transform:scale(1.07)}
 .pf-btn{transition:transform .22s cubic-bezier(.2,.9,.3,1),filter .22s ease,box-shadow .22s ease!important}
@@ -738,7 +738,7 @@ html,body,#root{overflow-x:hidden;overflow-x:clip}
 .pf-btn:hover{filter:brightness(1.25)!important}
 .pf-nav:hover{background:rgba(0,0,0,.85)!important}
 .pf-tab:hover{border-color:rgba(255,255,255,.28)!important}
-.qn-item:hover{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.22)!important}
+.qn-item:hover{background:rgba(255,255,255,.055)!important;border-color:var(--c,rgba(255,255,255,.22))!important;box-shadow:0 0 0 1px var(--c,transparent),0 0 26px color-mix(in srgb,var(--c,#fff) 45%,transparent)}
 .qn-toggle:hover{filter:brightness(1.2)}
 .swipe-row::-webkit-scrollbar{display:none}
 .qn-scroll{scrollbar-width:thin;scrollbar-color:rgba(237,195,43,.35) transparent}
@@ -1977,7 +1977,7 @@ export function QuickNav({open,onClose,onSelectProject,filter,onFilterChange,jum
             return ai-bi;
           }).map((m,i)=>{
             const thumb=m.thumbnail||m.imgs?.[0]?.src||m.categories?.[0]?.imgs?.[0]?.src||m.categories?.[0]?.subcategories?.[0]?.imgs?.[0]?.src||null;
-            return(<button key={m.id} className="qn-item" onClick={()=>onSelectProject(m)} style={{textAlign:"left",background:"rgba(255,255,255,.025)",border:`1px solid ${m.hex}28`,borderRadius:"14px",overflow:"hidden",cursor:"pointer",display:"flex",flexDirection:"column",padding:0,animation:`cardIn .6s cubic-bezier(.16,1,.3,1) ${Math.min(i*.045,.5)}s both`}}>
+            return(<button key={m.id} className="qn-item" onClick={()=>onSelectProject(m)} style={{"--c":m.hex,textAlign:"left",background:"rgba(255,255,255,.025)",border:`1px solid ${m.hex}28`,borderRadius:"14px",overflow:"hidden",cursor:"pointer",display:"flex",flexDirection:"column",padding:0,animation:`cardIn .6s cubic-bezier(.16,1,.3,1) ${Math.min(i*.045,.5)}s both`}}>
               <div style={{height:4,background:`linear-gradient(90deg,${m.hex},${m.hex}55)`,flexShrink:0}}/>
               <div style={{width:"100%",aspectRatio:"16/10",background:"rgba(255,255,255,.04)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
                 {thumb?<img src={thumb} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:"2.1rem"}}>{m.icon}</span>}
@@ -1997,7 +1997,7 @@ export function QuickNav({open,onClose,onSelectProject,filter,onFilterChange,jum
           <div className="qn-grid" style={{display:"grid",gap:"1.2rem"}}>
             {p.moons.map((m,i)=>{
               const thumb=m.thumbnail||m.imgs?.[0]?.src||m.categories?.[0]?.imgs?.[0]?.src||m.categories?.[0]?.subcategories?.[0]?.imgs?.[0]?.src||null;
-              return(<button key={m.id} className="qn-item" onClick={()=>onSelectProject(m)} style={{textAlign:"left",background:"rgba(255,255,255,.025)",border:`1px solid ${m.hex}28`,borderRadius:"14px",overflow:"hidden",cursor:"pointer",display:"flex",flexDirection:"column",padding:0,animation:`cardIn .6s cubic-bezier(.16,1,.3,1) ${Math.min(i*.045,.5)}s both`}}>
+              return(<button key={m.id} className="qn-item" onClick={()=>onSelectProject(m)} style={{"--c":m.hex,textAlign:"left",background:"rgba(255,255,255,.025)",border:`1px solid ${m.hex}28`,borderRadius:"14px",overflow:"hidden",cursor:"pointer",display:"flex",flexDirection:"column",padding:0,animation:`cardIn .6s cubic-bezier(.16,1,.3,1) ${Math.min(i*.045,.5)}s both`}}>
                 <div style={{height:4,background:`linear-gradient(90deg,${m.hex},${m.hex}55)`,flexShrink:0}}/>
                 <div style={{width:"100%",aspectRatio:"16/10",background:"rgba(255,255,255,.04)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
                   {thumb?<img src={thumb} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:"2.1rem"}}>{m.icon}</span>}
