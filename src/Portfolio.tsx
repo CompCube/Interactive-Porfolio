@@ -707,8 +707,8 @@ html,body,#root{overflow-x:hidden;overflow-x:clip}
 @media(max-width:560px){.about-info-grid{grid-template-columns:1fr!important}}
 @media(max-width:640px){.hdr-nav-desktop{display:none!important}.hdr-burger{display:flex!important;align-items:center;justify-content:center}.status-bar-chrome,.planet-nav-chrome{display:none!important}}
 @keyframes shimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
-.qn-item{transition:transform .25s cubic-bezier(.2,.9,.3,1),border-color .2s ease,box-shadow .25s ease!important}
-.qn-item:hover{transform:scale(1.05)}
+.qn-item{transition:scale .25s cubic-bezier(.2,.9,.3,1),transform .25s cubic-bezier(.2,.9,.3,1),border-color .2s ease,box-shadow .25s ease!important}
+.qn-item:hover{scale:1.04}
 .qn-item img{transition:transform .55s cubic-bezier(.2,.9,.3,1)}
 .qn-item:hover img{transform:scale(1.07)}
 .pf-btn{transition:transform .22s cubic-bezier(.2,.9,.3,1),filter .22s ease,box-shadow .22s ease!important}
@@ -722,7 +722,7 @@ html,body,#root{overflow-x:hidden;overflow-x:clip}
 .word{display:inline-block;animation:wordIn .75s cubic-bezier(.16,1,.3,1) both}
 .shine{background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4.5s ease-in-out infinite}
 :focus-visible{outline:2px solid rgba(237,195,43,.85);outline-offset:3px;border-radius:4px}
-@media(prefers-reduced-motion:reduce){.qn-item,.pf-btn,.pill-a,.word,.shine{animation:none!important;transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.qn-item,.pf-btn,.pill-a,.word,.shine{animation:none!important;transition:none!important;transform:none!important;scale:none!important}}
 @keyframes revealR{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.cs-reveal{animation:none!important;opacity:1!important;transform:none!important}}
 @keyframes hintPanelIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
