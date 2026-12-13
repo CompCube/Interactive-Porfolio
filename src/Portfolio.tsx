@@ -976,6 +976,7 @@ const TECH_GROUPS=[
     {n:"PostgreSQL",src:DEVI("postgresql/postgresql-original")},
     {n:"ServiceNow",mono:"now",col:"#62d84e"},
     {n:"Claude API",src:SIMPLE("claude","D97757")},
+    {n:"ComfyUI",mono:"CUI",col:"#f2d64b"},
     {n:"Docker",src:DEVI("docker/docker-original")},
     {n:"Git",src:DEVI("git/git-original")},
     {n:"GitHub",src:DEVI("github/github-original"),inv:true},
