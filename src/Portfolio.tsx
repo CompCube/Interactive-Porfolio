@@ -708,7 +708,7 @@ html,body,#root{overflow-x:hidden;overflow-x:clip}
 @media(max-width:640px){.hdr-nav-desktop{display:none!important}.hdr-burger{display:flex!important;align-items:center;justify-content:center}.status-bar-chrome,.planet-nav-chrome{display:none!important}}
 @keyframes shimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
 .qn-item{transition:transform .25s cubic-bezier(.2,.9,.3,1),border-color .2s ease,box-shadow .25s ease!important}
-.qn-item:hover{transform:scale(1.025)}
+.qn-item:hover{transform:scale(1.05)}
 .qn-item img{transition:transform .55s cubic-bezier(.2,.9,.3,1)}
 .qn-item:hover img{transform:scale(1.07)}
 .pf-btn{transition:transform .22s cubic-bezier(.2,.9,.3,1),filter .22s ease,box-shadow .22s ease!important}
