@@ -1822,6 +1822,14 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
   const[idx,setIdx]=useState(0);
   const[hoverIdx,setHoverIdx]=useState(null);
   const wheelLock=useRef(false);
+  const stageRef=useRef(null);
+  const[cardH,setCardH]=useState(0);
+  useEffect(()=>{
+    const st=stageRef.current;if(!st||typeof ResizeObserver==="undefined")return;
+    const measure=()=>{let h=0;st.querySelectorAll("[data-fc-card]").forEach(c=>{h=Math.max(h,c.offsetHeight);});setCardH(h);};
+    const ro=new ResizeObserver(measure);st.querySelectorAll("[data-fc-card]").forEach(c=>ro.observe(c));measure();
+    return()=>ro.disconnect();
+  });
   const reduce=typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if(!items.length)return null;
   if(swipeOnMobile&&phone)return <SwipeCarousel items={items} onOpen={onOpen}/>;
@@ -1839,7 +1847,7 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
   };
   const cardW=big?"clamp(280px,42vw,460px)":"clamp(250px,22vw,360px)";
   return(<div style={{position:"relative",width:"100%"}}>
-    <div onWheel={onWheel} style={{position:"relative",height:big?"calc(clamp(430px,58vh,540px) + 64px)":"calc(clamp(430px,52vh,520px) + 64px)",margin:"-32px max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"hidden",boxSizing:"border-box"}}>
+    <div ref={stageRef} onWheel={onWheel} style={{position:"relative",height:cardH?cardH+72:big?"calc(clamp(430px,58vh,540px) + 64px)":"calc(clamp(430px,52vh,520px) + 64px)",margin:"-32px max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"hidden",boxSizing:"border-box"}}>
       {items.map((m,i)=>{
         let off=i-idx;if(off>n/2)off-=n;if(off<-n/2)off+=n;
         const abs=Math.abs(off),center=off===0;
@@ -1852,7 +1860,7 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
              zIndex:20-abs,
              pointerEvents:abs>1?"none":"auto",
              filter:"none"};
-        return(<button key={m.id} onClick={()=>center?onOpen(m):setIdx(i)} onMouseEnter={()=>setHoverIdx(i)} onMouseLeave={()=>setHoverIdx(h=>h===i?null:h)} aria-label={center?`Open ${m.label}`:`Show ${m.label}`} style={{position:"absolute",width:cardW,textAlign:"left",background:"#0d0d18",border:`1px solid ${m.catHex}${hovered?"88":"44"}`,borderRadius:"18px",overflow:"hidden",cursor:"pointer",padding:0,boxShadow:hovered?`0 20px 50px rgba(0,0,0,.6),0 0 0 1px ${m.catHex}88,0 0 28px ${m.catHex}40`:center?"0 30px 70px rgba(0,0,0,.7)":"0 16px 40px rgba(0,0,0,.6)",transition:"transform .28s cubic-bezier(.2,.9,.3,1),opacity .25s ease,box-shadow .2s ease,border-color .2s ease",...style}}>
+        return(<button key={m.id} onClick={()=>center?onOpen(m):setIdx(i)} onMouseEnter={()=>setHoverIdx(i)} onMouseLeave={()=>setHoverIdx(h=>h===i?null:h)} data-fc-card="" aria-label={center?`Open ${m.label}`:`Show ${m.label}`} style={{position:"absolute",width:cardW,textAlign:"left",background:"#0d0d18",border:`1px solid ${m.catHex}${hovered?"88":"44"}`,borderRadius:"18px",overflow:"hidden",cursor:"pointer",padding:0,boxShadow:hovered?`0 20px 50px rgba(0,0,0,.6),0 0 0 1px ${m.catHex}88,0 0 28px ${m.catHex}40`:center?"0 30px 70px rgba(0,0,0,.7)":"0 16px 40px rgba(0,0,0,.6)",transition:"transform .28s cubic-bezier(.2,.9,.3,1),opacity .25s ease,box-shadow .2s ease,border-color .2s ease",...style}}>
           <div style={{width:"100%",aspectRatio:"16/10",background:"rgba(255,255,255,.04)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
             {thumb?<img src={thumb} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:"2.2rem"}}>{m.icon}</span>}
           </div>
