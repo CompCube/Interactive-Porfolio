@@ -35,18 +35,18 @@ export default function Landing() {
   const pillars = [
     {
       icon: "✦",
-      title: "Real-Time 3D & Environments",
-      text: "Games, immersive installations and interactive spaces built in Unity and Unreal Engine, from modular environments to lighting, atmosphere and scene composition.",
+      title: "Real-Time 3D",
+      text: "Environments and games built in Unity, Unreal and Blender.",
     },
     {
       icon: "✦",
-      title: "Motion & VFX",
-      text: "Shaders, real-time effects and procedural animation using tools like Houdini, Unreal Engine and Blender, balancing visual impact with performance.",
+      title: "Shaders & VFX",
+      text: "Custom shaders and real-time effects optimised for performance.",
     },
     {
       icon: "✦",
-      title: "Tools & Interactive Tech",
-      text: "Custom editor tools, procedural workflows, interactive web experiences and AI-powered applications that simplify workflows and speed up production.",
+      title: "Tools & AI",
+      text: "Production tools, pipeline automation and AI applications.",
     },
   ];
 
@@ -59,7 +59,7 @@ export default function Landing() {
         fontFamily: "'Space Grotesk', sans-serif",
       }}
     >
-      <style>{`@keyframes introUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}@keyframes introIn{from{opacity:0}to{opacity:1}}@keyframes introBlink{0%,100%{opacity:.14}50%{opacity:.44}}`}</style>
+      <style>{`@keyframes introUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}@keyframes introIn{from{opacity:0}to{opacity:1}}@keyframes introBlink{0%,100%{opacity:.14}50%{opacity:.44}}.about-text{text-align:justify;hyphens:auto}@media (max-width:600px){.about-text{text-align:left;hyphens:manual}}`}</style>
       <NebulaBg fixed />
       <div
         className="big-scale"
@@ -191,10 +191,10 @@ export default function Landing() {
                     animation: "introIn .8s .3s both",
                   }}
                 >
-                  <span style={{ display: "block", color: "rgba(255,248,240,.88)", marginBottom: ".6rem" }}>
-                    Creative Technologist working across real-time 3D, motion and interactive experiences.
-                  </span>
-                  From games and immersive installations to interactive web experiences.
+                  <strong style={{ fontWeight: 600, color: "rgba(255,248,240,.88)" }}>
+                    3D &amp; Technical Artist with a background in game development and software engineering.
+                  </strong>{" "}
+                  Real-time environments, shaders, tools, and AI-powered workflows.
                 </p>
                 <div
                   className="hero-ctas"
@@ -215,7 +215,7 @@ export default function Landing() {
                       boxShadow: `0 0 30px ${c}33`,
                     }}
                   >
-                    Explore Portfolio
+                    Explore 3D Portfolio
                   </button>
                   <button
                     onClick={() => navigate("/contact")}
@@ -302,7 +302,7 @@ export default function Landing() {
             }}
             className="feat-grid"
           >
-            <div style={{ position: "relative", zIndex: 1 }}>
+            <div className="feat-intro" style={{ position: "relative", zIndex: 1 }}>
               <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 700, color: "#e8e8f0", margin: "0 0 1rem", lineHeight: 1.2 }}>
                 Featured <span style={{ color: c }}>projects</span>
               </h2>
@@ -327,7 +327,7 @@ export default function Landing() {
                     boxShadow: `0 0 30px ${c}33`,
                   }}
                 >
-                  Explore Portfolio
+                  Explore 3D Portfolio
                 </button>
                 <button
                   onClick={() => navigate("/work")}
@@ -349,7 +349,7 @@ export default function Landing() {
               </div>
             </div>
             <div style={{ position: "relative", zIndex: 1 }}>
-              <FeaturedCarousel onOpen={(m: { id: string }) => navigate(`/work/${m.id}`)} />
+              <FeaturedCarousel swipeOnMobile onOpen={(m: { id: string }) => navigate(`/work/${m.id}`)} />
             </div>
           </div>
         </SecReveal>
@@ -369,10 +369,10 @@ export default function Landing() {
               }}
             >
               {[
-                ["140+", "Production assets"],
-                ["3+", "Years in game dev"],
-                ["3,000+", "Hours in Blender"],
-                ["High Honors", "Final degree project"],
+                ["+155", "Production assets"],
+                ["+3", "Years of experience"],
+                ["+3,000", "Hours in Blender"],
+                ["High Honours", "Final Degree Project"],
               ].map(([n, l]) => (
                 <div
                   key={l}
@@ -400,7 +400,7 @@ export default function Landing() {
           <div style={{ position: "relative", padding: "2.5rem 0" }}>
             <div style={{ position: "relative", zIndex: 1 }}>
               <SecTitle t="ABOUT ME" c={c} />
-              <p style={{ fontSize: ".88rem", lineHeight: 1.8, color: "rgba(232,232,240,.62)", whiteSpace: "pre-line", maxWidth: 820, margin: "0 auto", textAlign: "justify", hyphens: "auto" }}>
+              <p className="about-text" style={{ fontSize: ".88rem", lineHeight: 1.8, color: "rgba(232,232,240,.62)", whiteSpace: "pre-line", maxWidth: 820, margin: "0 auto" }}>
                 {renderBold(STAR.summary)}
               </p>
             </div>

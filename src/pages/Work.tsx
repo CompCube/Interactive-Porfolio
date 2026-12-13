@@ -4,7 +4,7 @@ import { QuickNav } from "../Portfolio";
 export default function Work() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const filter = params.get("category") || "all";
+  const filter = params.get("filter") || params.get("category") || "all";
 
   return (
     <QuickNav
@@ -13,7 +13,7 @@ export default function Work() {
       onSelectProject={(m: { id: string }) => navigate(`/work/${m.id}`)}
       filter={filter}
       onFilterChange={(id: string) =>
-        setParams(id === "all" ? {} : { category: id })
+        setParams(id === "all" ? {} : { filter: id })
       }
       jumpToAll={false}
     />

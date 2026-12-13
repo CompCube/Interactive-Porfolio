@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback, createContext, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import * as THREE from "three";
 
 const PH=`uniform float u_t;uniform float u_hover;varying vec3 vP;varying vec3 vN;`;
@@ -269,10 +269,10 @@ const HE_CATEGORIES=[
 
 export const STAR={hex:"#EDC32B",name:"JORDI",
 summary:"I’m a Creative Technologist with 3+ years of experience in real-time 3D, working where art and code meet. I build environments, shaders, effects and tools in Unity, Unreal and Blender, always looking for visuals that are both striking and efficient.\n\nMy main project, Hollow End, is a photorealistic horror game developed entirely on my own. I handled the full process, from gathering references and building modular environments to creating materials, lighting and optimising performance. The project received High Honours as my Thesis.\n\nI’m currently pursuing a Master’s in Real-Time Art & Visual Effects at FH Salzburg, exploring motion, immersive installations and new ways to combine 3D with interactive technology.",
-bio:"Hi, I'm Jordi, a **Game Developer and Technical Artist** from Barcelona.\n\nI began studying Computer Engineering, but after my first year I realized I was more interested in **creating interactive experiences** than building abstract software. That led me to pursue a degree in **Game Design and Development** at the University of Girona, where I developed a multidisciplinary background spanning programming, game design, 3D art, level design, and technical implementation.",
-bioExtended:"Hi, I'm Jordi, a **Game Developer and Technical Artist** from Barcelona.\n\nI began studying Computer Engineering, but after my first year I realized I was more interested in **creating interactive experiences** than building abstract software. That led me to pursue a degree in **Game Design and Development** at the University of Girona, where I developed a multidisciplinary background spanning programming, game design, 3D art, level design, and technical implementation.\n\nDuring my studies, I discovered that what I enjoyed most was the **intersection between art and technology**. A Riot Games talk on Technical Art helped me put a name to the role I had naturally gravitated toward: **bridging artists and programmers to create visually ambitious experiences that remain efficient and scalable**.\n\nSince then, I've focused on building that skill set through **Unity (HDRP), Blender, Substance 3D Painter, and C#**, combining artistic workflows with technical problem-solving. My final degree project, **Hollow End**, brought those disciplines together in a solo-developed photorealistic horror game, where I designed modular environment pipelines, created custom editor tools, VFXs, and owned the project from concept to implementation, earning **High Honors** in 2025.\n\nOutside game development, I enjoy exploring disciplines that push me to think differently, whether it's web development, AI, languages, or music. I believe that curiosity translates directly into my work, helping me approach problems from different perspectives and continuously improve my workflows.\n\nI'm now looking to join a team as a **Technical Artist**, where I can contribute to building better tools, pipelines, and real-time experiences while continuing to grow alongside experienced developers.",
+bio:"I’ve always been curious about how things work, and I love to explore new options, either mentally or geographically. I started out in Computer Engineering, moved into Game Development, and eventually found my way into real-time art. Along the way, I realised I enjoy the space between disciplines most: where art meets code, and ideas become things people can actually experience.\n\nThat curiosity goes well beyond 3D. I can easily lose an evening reading about the cosmos, biology or how the mind works, just because a question caught my attention. I play the piano almost every day, enjoy cooking for friends, and I’m always learning a new language. Right now, it’s German, one grammar rule at a time.",
+bioExtended:"I’ve always been curious about how things work, and I love to explore new options, either mentally or geographically. I started out in Computer Engineering, moved into Game Development, and eventually found my way into real-time art. Along the way, I realised I enjoy the space between disciplines most: where art meets code, and ideas become things people can actually experience.\n\nThat curiosity goes well beyond 3D. I can easily lose an evening reading about the cosmos, biology or how the mind works, just because a question caught my attention. I play the piano almost every day, enjoy cooking for friends, and I’m always learning a new language. Right now, it’s German, one grammar rule at a time.\n\nI also like to stay active. I train calisthenics, I’m looking forward to exploring the Alps on skis, and back home I was part of a castellers group, building human towers. It taught me a lot about trust, coordination and relying on the people around you. I’ve also worked as a heritage tour guide and history teacher, which I loved for the chance to share the stories behind places and see them through someone else’s eyes.\n\nA few years ago, I passed through Salzburg on an Interrail trip. Now I live here. I guess that’s quite typical of me: when something sparks my curiosity, I usually end up following it.",
 skills:[{s:"Unity / C#",p:88},{s:"Blender / 3D Art",p:86},{s:"Shader Graph / VFX",p:80},{s:"Substance 3D Painter",p:78},{s:"Game Design",p:85},{s:"React / Web",p:76},{s:"Python / AI",p:72},{s:"Git",p:82}],
-langs:[{l:"Catalan",lv:"Native"},{l:"Spanish",lv:"Native"},{l:"English",lv:"C1"},{l:"Italian",lv:"B1"},{l:"German",lv:"B1 (learning)"}],
+langs:[{l:"English",lv:"C1"},{l:"German",lv:"(studying B1)"},{l:"Catalan",lv:""},{l:"Spanish",lv:""},{l:"Italian",lv:"B1"}],
 timeline:[{y:"Q4 2026",l:"Steam release",d:"Planned launch of Hollow End."},{y:"2025",l:"Graduated in Game Design & Development",d:"Final Degree Project awarded High Honors."},{y:"2024",l:"Began developing Hollow End",d:"A solo photorealistic horror game in Unity HDRP."},{y:"2024",l:"Joined DXC Technology",d:"ServiceNow Software Developer."},{y:"2020",l:"Switched to Game Design & Development",d:"University of Girona."},{y:"2019",l:"Started Computer Engineering",d:""},{y:"2019",l:"Graduated High School",d:""}]};
 
 const CP_CATEGORIES=[
@@ -469,10 +469,11 @@ export const PLANETS=[
   {id:"games",label:"Games",icon:"🎮",hex:"#E561AD",orbitRadius:24,orbitSpeed:.0022,startAngle:.8,radius:1.7,featured:true,desc:"Game development projects.",moons:[
     {id:"hollow-end",label:"Hollow End",icon:"🎮",orbitRadius:3.91,orbitSpeed:.009,startAngle:1,inclination:.24,radius:.40,hex:"#aa88cc",
       categories:HE_CATEGORIES,launchDate:TARGET_DATE,type:"Horror Game",status:"Steam · Oct 2026",devPct:68,
+      cardDesc:"A photorealistic first-person horror game with two worlds in one: an abandoned subway station and a liminal backroom. Solo-developed, awarded High Honours.",
       desc:"Hollow End is a first-person horror exploration game set in an abandoned subway station, where the player must find a way out by exploring, solving puzzles, and making the right decisions. Inspired by escape rooms and liminal spaces, the game replaces combat with atmosphere, observation, and environmental storytelling. Originally developed as my Final Degree Project and awarded High Honours, it became an opportunity to focus on the career path I want to pursue: Technical Art.",
       tags:["Unity","C#","HDRP","Blender","Horror","Backrooms","Steam"],
       features:["First-person psychological horror","Unity HDRP","Environmental storytelling","Exploration, Puzzles & Decision Making","Backrooms & Liminal Spaces","PC / Steam · Oct 2026"],
-      imgs:[{label:"Hollow End",src:gh("games/hollow-end/01-portada.png"),bg:"radial-gradient(ellipse at 50% 50%,#160a24,#080314)"}],videoId:null,cta:"Wishlist on Steam"},
+      imgs:[{label:"Teaser",src:"https://img.youtube.com/vi/LplUL1_FtwY/maxresdefault.jpg",videoId:"LplUL1_FtwY",bg:"radial-gradient(ellipse at 50% 50%,#160a24,#080314)"},{label:"Hollow End",src:gh("games/hollow-end/01-portada.png"),bg:"radial-gradient(ellipse at 50% 50%,#160a24,#080314)"}],thumbnail:gh("games/hollow-end/01-portada.png"),videoId:null,cta:"Wishlist on Steam"},
   ]},
   {id:"vfx",label:"VFX / Shaders",icon:"✨",hex:"#E561E3",orbitRadius:32,orbitSpeed:.0017,startAngle:2.5,radius:1,rings:true,desc:"Real-time VFX and custom shaders.",moons:[
     {id:"magic-barrier",label:"Magic Barrier",icon:"🛡️",orbitRadius:3.33,orbitSpeed:.011,startAngle:.5,inclination:.42,radius:.28,hex:"#9e7292",
@@ -512,6 +513,12 @@ export const PLANETS=[
           {label:"Particle System",src:gh("vfx/waterfall/breakdown/04-particle-system.png"),bg:"radial-gradient(ellipse at 55% 55%,#040e16,#020810)",caption:"Splash and fog are handled through a lightweight Particle System composed of **1000 quad particles**, built in **VFX Graph** rather than the legacy Shuriken system for better performance on mobile. Each particle uses the splash shader's noise-based alpha clip for a soft dissolving edge, while the whole system stays intentionally simple to limit overdraw in areas with heavy particle overlap."},
         ],videoId:null},
       ]},
+    {id:"alien-ball",label:"Alien Ball",icon:"🟢",orbitRadius:5.4,orbitSpeed:.006,startAngle:5.4,inclination:.2,radius:.24,
+      type:"Procedural VFX",status:"FH Salzburg · Houdini",devPct:null,
+      desc:"A procedural VFX piece made in Houdini for a university assignment: model an object, texture it and simulate it. Glass-like shells rotate around a glowing core, breaking apart and re-forming while their materials shift, with particles drifting off the surface. The piece ends with a dissolve simulation. Rendered in Karma.",
+      tags:["Houdini","Karma","Procedural","Simulation","VFX"],
+      features:["Modelled, textured and simulated in Houdini","Procedural shell layers rotating around a glowing core","Animated material transitions","Particles emitted from the surface","Dissolve simulation at the end","Rendered in Karma"],
+      imgs:[{label:"Alien Ball",src:"https://img.youtube.com/vi/SND4QEG-40E/maxresdefault.jpg",bg:"radial-gradient(ellipse at 50% 45%,#0c1a06,#050a03)"}],videoId:"SND4QEG-40E",thumbnail:"https://img.youtube.com/vi/SND4QEG-40E/maxresdefault.jpg"},
   ]},
   {id:"tools",label:"Tools",icon:"🔧",hex:"#B161E5",orbitRadius:40,orbitSpeed:.0012,startAngle:4.5,radius:.8,desc:"Custom Unity editor tools.",moons:[
     {id:"scatter-tool",label:"Replacement & Scatter Tool",icon:"🔧",orbitRadius:2.42,orbitSpeed:.012,startAngle:2,inclination:-.28,radius:.26,hex:"#9099e2",
@@ -656,6 +663,8 @@ export const TK={
 export const CSS=`
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
+/* Pages only ever scroll vertically: nothing may push the layout sideways on touch screens. */
+html,body,#root{overflow-x:hidden;overflow-x:clip}
 @keyframes progFill{from{width:0}to{}}
 @keyframes modalIn{from{opacity:0;transform:scale(.93) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes modalOut{from{opacity:1;transform:scale(1) translateY(0)}to{opacity:0;transform:scale(.96) translateY(8px)}}
@@ -678,11 +687,13 @@ export const CSS=`
 .bg-orb-2{animation:orbSpin 320s linear infinite reverse}
 @media(prefers-reduced-motion:reduce){.bg-orb,.bg-orb-2{animation:none!important}}
 .feat-grid{grid-template-columns:minmax(260px,.85fr) 1.15fr}
+.feat-grid>*{min-width:0}
 /* Scale static pages up on large, tall screens so content isn't lost in empty space. --bz lets 100vh sections compensate. */
 @media(min-width:1800px) and (min-height:950px){.big-scale{zoom:1.15;--bz:1.15}}
 @media(min-width:2200px) and (min-height:1150px){.big-scale{zoom:1.3;--bz:1.3}}
 @media(min-width:2500px) and (min-height:1250px){.big-scale{zoom:1.4;--bz:1.4}}
 @media(max-width:860px){.feat-grid{grid-template-columns:1fr!important}}
+@media(max-width:860px){.feat-intro{text-align:center}.feat-intro>p{margin-left:auto!important;margin-right:auto!important}.feat-intro>div{justify-content:center}}
 @media(max-width:700px){
   .hero-grid{grid-template-columns:1fr!important;justify-items:center}
   .hero-photo{max-width:220px;margin:0 auto!important}
@@ -693,7 +704,6 @@ export const CSS=`
 .qn-grid{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.qn-grid{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:560px){.qn-grid{grid-template-columns:1fr!important}}
-@media(max-width:860px){.about-info-grid{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:560px){.about-info-grid{grid-template-columns:1fr!important}}
 @media(max-width:640px){.hdr-nav-desktop{display:none!important}.hdr-burger{display:flex!important;align-items:center;justify-content:center}.status-bar-chrome,.planet-nav-chrome{display:none!important}}
 @keyframes shimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
@@ -730,6 +740,7 @@ export const CSS=`
 .pf-tab:hover{border-color:rgba(255,255,255,.28)!important}
 .qn-item:hover{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.22)!important}
 .qn-toggle:hover{filter:brightness(1.2)}
+.swipe-row::-webkit-scrollbar{display:none}
 .qn-scroll{scrollbar-width:thin;scrollbar-color:rgba(237,195,43,.35) transparent}
 .qn-scroll::-webkit-scrollbar{width:6px}
 .qn-scroll::-webkit-scrollbar-track{background:transparent}
@@ -934,7 +945,7 @@ function CoverGallery({imgs,videoId,c,idx,onIdx,big}){
 
 function Modal({c,onClose,children,width,backdropAlpha=.72,cardAlpha=.97}){
   return(<div onClick={onClose} style={{position:"fixed",inset:0,background:`rgba(0,0,8,${backdropAlpha})`,backdropFilter:"blur(8px)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center",padding:"clamp(1rem,3vw,2rem)"}}>
-    <div onClick={e=>e.stopPropagation()} style={{width:width||"min(1400px,94vw)",maxHeight:"88vh",background:`rgba(7,7,17,${cardAlpha})`,backdropFilter:"blur(28px)",border:`1px solid ${c}30`,borderRadius:"20px",boxShadow:`0 0 80px ${c}18,0 30px 80px rgba(0,0,0,.7)`,overflowY:"auto",scrollbarWidth:"none",fontFamily:"'Space Grotesk',sans-serif",color:"#e8e8f0",animation:"modalIn .35s cubic-bezier(.16,1,.3,1)"}}>{children}</div>
+    <div onClick={e=>e.stopPropagation()} style={{width:width||"min(1400px,94vw)",maxHeight:"88vh",background:`rgba(7,7,17,${cardAlpha})`,backdropFilter:"blur(28px)",border:`1px solid ${c}30`,borderRadius:"20px",boxShadow:`0 0 80px ${c}18,0 30px 80px rgba(0,0,0,.7)`,overflowY:"auto",overflowX:"hidden",scrollbarWidth:"none",fontFamily:"'Space Grotesk',sans-serif",color:"#e8e8f0",animation:"modalIn .35s cubic-bezier(.16,1,.3,1)"}}>{children}</div>
   </div>);
 }
 
@@ -953,7 +964,7 @@ const TECH_GROUPS=[
     {n:"HDRP / URP",mono:"RP",col:"#8fb8ff"},
     {n:"Blender",src:DEVI("blender/blender-original")},
     {n:"Houdini",src:SIMPLE("houdini","FF4713")},
-    {n:"Substance 3D Painter",mono:"Pt",col:"#ff5a7a"},
+    {n:"Substance 3D Painter",src:"/icons/substance-painter.svg"},
     {n:"Photoshop",src:DEVI("photoshop/photoshop-plain")},
     {n:"Unreal Engine",src:DEVI("unrealengine/unrealengine-original"),inv:true},
     {n:"Godot",src:DEVI("godot/godot-original")},
@@ -965,6 +976,7 @@ const TECH_GROUPS=[
     {n:"PostgreSQL",src:DEVI("postgresql/postgresql-original")},
     {n:"ServiceNow",mono:"now",col:"#62d84e"},
     {n:"Claude API",src:SIMPLE("claude","D97757")},
+    {n:"ComfyUI",src:"/icons/comfyui.svg"},
     {n:"Docker",src:DEVI("docker/docker-original")},
     {n:"Git",src:DEVI("git/git-original")},
     {n:"GitHub",src:DEVI("github/github-original"),inv:true},
@@ -1076,11 +1088,12 @@ export function ExperienceGrid({c}){
 export function AboutTab({c,onContact}){
   const[bioX,setBioX]=useState(false);
   const cv=`https://raw.githubusercontent.com/${GH_USER}/${GH_REPO}/${GH_BRANCH}/src/JordiAltisen_CV.pdf`;
+  const now=new Date(),age=now.getFullYear()-2001-((now.getMonth()<9||(now.getMonth()===9&&now.getDate()<17))?1:0);
   const info=[
-    {icon:"user",t:"Jordi Altisèn Cortijo",d:"Creative Technologist working across real-time 3D, motion and interactive experiences. Currently studying a Master’s in Real-Time Art & VFX at FH Salzburg."},
-    {icon:"pin",t:"Barcelona / Salzburg",d:"Based in Barcelona, where I build Hollow End and my other projects."},
-    {icon:"langs",t:"Languages",d:STAR.langs.map(({l,lv})=>`${l} (${lv})`).join(" · ")},
-    {icon:"sparkles",t:"What I do",d:"I bridge art and engineering: real-time pipelines, shaders, editor tools and optimisation in Unity, plus full-stack and AI products."},
+    {icon:"user",t:"Jordi Altisèn Cortijo",d:`${age} years old · born 17 October 2001`},
+    {icon:"pin",t:"Salzburg, Austria",d:"Originally from Barcelona"},
+    {icon:"langs",t:"Languages",d:STAR.langs.map(({l,lv})=>lv?`${l} ${lv}`:l).join(" · ")},
+    {icon:"sparkles",t:"Currently",d:"Master’s in Real-Time Art & VFX at FH Salzburg"},
   ];
   const sec={marginTop:"3.2rem"};
   return(<div style={{padding:"0 clamp(1rem,3vw,2.5rem) 2.5rem"}}>
@@ -1098,7 +1111,7 @@ export function AboutTab({c,onContact}){
       </div>
     </div>
 
-    <div className="about-info-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"1rem",marginTop:"2.2rem"}}>
+    <div className="about-info-grid" style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"1rem",marginTop:"2.2rem"}}>
       {info.map(it=>(<div key={it.t} style={aboutCard}>
         <div style={{display:"flex",alignItems:"center",gap:".8rem",marginBottom:".7rem"}}><IcoBox n={it.icon} c={c}/><span style={{fontSize:"1.05rem",fontWeight:700,color:"#f0f0f6"}}>{it.t}</span></div>
         <p style={{fontSize:".85rem",lineHeight:1.65,color:"rgba(232,232,240,.66)",margin:0}}>{it.d}</p>
@@ -1225,6 +1238,11 @@ export function CaseStudy({project,onClose}){
     },120);
   };
   useEffect(()=>()=>{if(jumpTimer.current)clearInterval(jumpTimer.current);},[]);
+  const[copied,setCopied]=useState(false);
+  const copyLink=()=>{const url=`${window.location.origin}/work/${project.id}`;
+    const done=()=>{setCopied(true);setTimeout(()=>setCopied(false),1800);};
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(done,()=>window.prompt("Copy this link",url));
+    else window.prompt("Copy this link",url);};
   return(<div ref={dlgRef} role="dialog" aria-modal="true" aria-label={project.label} tabIndex={-1} style={{position:"fixed",inset:0,zIndex:260,background:"rgba(5,5,13,.99)",fontFamily:TK.sans,display:"flex",flexDirection:"column",animation:"modalIn .4s cubic-bezier(.16,1,.3,1) both",outline:"none"}}>
     <div style={{flexShrink:0,background:"linear-gradient(180deg,rgba(5,5,13,.98),rgba(5,5,13,.9))",backdropFilter:"blur(16px)",borderBottom:"1px solid rgba(255,255,255,.07)"}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"1rem",padding:"1rem clamp(1.2rem,4vw,3rem) .7rem",maxWidth:1500,margin:"0 auto",width:"100%",boxSizing:"border-box"}}>
@@ -1232,7 +1250,10 @@ export function CaseStudy({project,onClose}){
           <div style={{fontSize:".6rem",color:pC,fontFamily:"'JetBrains Mono',monospace",letterSpacing:".22em",marginBottom:".2rem"}}>{[project.type,project.status].filter(Boolean).join(" · ").toUpperCase()}</div>
           <div style={{fontSize:"1.3rem",fontWeight:700,color:"#e8e8f0",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{project.title||project.label}</div>
         </div>
-        <button onClick={onClose} style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.18)",color:"#e8e8f0",width:38,height:38,borderRadius:"50%",cursor:"pointer",fontSize:"1.1rem",flexShrink:0}}>✕</button>
+        <div style={{display:"flex",alignItems:"center",gap:".5rem",flexShrink:0}}>
+          <button onClick={copyLink} aria-live="polite" style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.18)",color:copied?pC:"#e8e8f0",height:38,padding:"0 .9rem",borderRadius:"100px",cursor:"pointer",fontSize:".72rem",fontFamily:"'JetBrains Mono',monospace",letterSpacing:".06em",whiteSpace:"nowrap",transition:"color .2s ease"}}>{copied?"Link copied":"Copy link"}</button>
+          <button onClick={onClose} aria-label="Close" style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.18)",color:"#e8e8f0",width:38,height:38,borderRadius:"50%",cursor:"pointer",fontSize:"1.1rem",flexShrink:0}}>✕</button>
+        </div>
       </div>
       <div style={{height:2,background:"rgba(255,255,255,.06)"}}><div style={{height:"100%",width:"100%",transformOrigin:"left",transform:`scaleX(${prog})`,background:`linear-gradient(90deg,${pC}66,${pC})`,transition:"transform .1s linear"}}/></div>
       {ordered.length>0&&(<div className="qn-scroll" style={{display:"flex",gap:".45rem",overflowX:"auto",padding:inOverview?"0 clamp(1.2rem,4vw,3rem)":".9rem clamp(1.2rem,4vw,3rem)",maxWidth:1500,margin:"0 auto",width:"100%",boxSizing:"border-box",maxHeight:inOverview?0:76,opacity:inOverview?0:1,overflowY:"hidden",transition:"all .35s ease",pointerEvents:inOverview?"none":"auto"}}>
@@ -1242,7 +1263,7 @@ export function CaseStudy({project,onClose}){
         })}
       </div>)}
     </div>
-    <div ref={scrollRef} className="qn-scroll" style={{flex:1,overflowY:"auto",scrollBehavior:reduce?"auto":"smooth",background:"#0b0b16",position:"relative"}}>
+    <div ref={scrollRef} className="qn-scroll" style={{flex:1,overflowY:"auto",overflowX:"hidden",scrollBehavior:reduce?"auto":"smooth",background:"#0b0b16",position:"relative"}}>
       <div style={{position:"absolute",inset:0,pointerEvents:"none",opacity:.55,...patFor(parentCat,pC)}}/>
       <SpaceBg c={pC}/>
       <div style={{position:"absolute",inset:0,pointerEvents:"none",background:`radial-gradient(ellipse at 50% 0%,${pC}16,transparent 55%)`}}/>
@@ -1406,6 +1427,7 @@ function ProjectPanel({project,onClose}){
   };
   const TagsRow=()=><div style={{display:"flex",flexWrap:"wrap",gap:".38rem"}}>{project.tags.map(t=><T key={t} t={t}/>)}</div>;
   const WishlistBtn=({c=pC})=>{
+    if(!project.cta)return null;
     const href=project.ctaHref||"#";const isExt=href.startsWith("http")||href.startsWith("/");
     const lp=isExt?{href,target:"_blank",rel:"noopener noreferrer"}:{href:"#",onClick:e=>e.preventDefault()};
     return(<a {...lp} className="pf-btn" style={{display:"block",textAlign:"center",padding:".85rem",background:`${c}22`,border:`1px solid ${c}66`,borderRadius:"10px",color:c,textDecoration:"none",fontSize:".9rem",fontWeight:600,transition:"filter .2s"}}>{project.cta}</a>);
@@ -1558,7 +1580,7 @@ const patFor=(id,c)=>PATTERNS[id]?{backgroundImage:PATTERNS[id](c),backgroundSiz
 
 const FEATURED_IDS=["hollow-end","careerpilot-ai","magic-barrier","scatter-tool","waterfall"];
 const ALL_PROJECTS_ORDER=["hollow-end","magic-barrier","careerpilot-ai","subway-modular-kit","waterfall","scatter-tool"];
-const CF={sideScale:.82,sideX:44,sideRot:26,sideOp:.45,farOp:.34};
+const CF={sideScale:.86,sideX:54,sideRot:0,sideOp:1,farOp:0};
 const featuredProjects=()=>FEATURED_IDS.map(id=>{
   for(const p of PLANETS){const m=p.moons.find(x=>x.id===id);if(m)return{...m,catLabel:p.label,catHex:p.hex,catId:p.id};}
   return null;
@@ -1740,13 +1762,69 @@ export function NebulaBg({fixed}){
   </div>);
 }
 
-export function FeaturedCarousel({onOpen,big}){
+function useMedia(q){
+  const get=()=>typeof window!=="undefined"&&!!window.matchMedia?.(q).matches;
+  const[m,setM]=useState(get);
+  useEffect(()=>{const mq=window.matchMedia?.(q);if(!mq)return;const f=()=>setM(mq.matches);f();mq.addEventListener?.("change",f);return()=>mq.removeEventListener?.("change",f);},[q]);
+  return m;
+}
+// Phone layout for the landing page: a row of cards you swipe with your finger, the next one peeking in.
+function SwipeCarousel({items,onOpen}){
+  // The cards are rendered three times in a row. We always keep the scroll inside the middle copy:
+  // when a swipe settles in the first or last copy, we jump by one copy's width, which looks identical,
+  // so the row never runs out in either direction.
+  const ref=useRef(null),idle=useRef(null);
+  const n=items.length,loop=[...items,...items,...items];
+  const[idx,setIdx]=useState(0);
+  const leftFor=(el,c)=>c.offsetLeft-(el.clientWidth-c.offsetWidth)/2;
+  const nearest=el=>{const mid=el.scrollLeft+el.clientWidth/2;let best=0,bd=Infinity;
+    [...el.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i;}});return best;};
+  // Start on the first project of the middle copy, and keep it there while the layout settles
+  // (fonts, images, the reveal animation) until the visitor touches the row.
+  const touched=useRef(false);
+  useEffect(()=>{const el=ref.current;if(!el)return;
+    const place=()=>{if(!touched.current)el.scrollLeft=leftFor(el,el.children[n]);};
+    place();const ro=new ResizeObserver(place);ro.observe(el);[...el.children].forEach(c=>ro.observe(c));
+    const t=setTimeout(place,600);return()=>{ro.disconnect();clearTimeout(t);};},[n]);
+  const recenter=()=>{const el=ref.current;if(!el)return;const i=nearest(el);
+    if(i<n||i>=2*n){const span=el.children[n].offsetLeft-el.children[0].offsetLeft;el.scrollLeft+=i<n?span:-span;}};
+  const onScroll=()=>{const el=ref.current;if(!el)return;setIdx(nearest(el)%n);clearTimeout(idle.current);idle.current=setTimeout(recenter,140);};
+  useEffect(()=>()=>clearTimeout(idle.current),[]);
+  const goTo=i=>{const el=ref.current;if(!el)return;const cur=nearest(el),base=cur-(cur%n);el.scrollTo({left:leftFor(el,el.children[base+i]),behavior:"smooth"});};
+  return(<div style={{margin:"0 calc(50% - 50vw)"}}>
+    <div ref={ref} onScroll={onScroll} onPointerDown={()=>{touched.current=true;}} onTouchStart={()=>{touched.current=true;}} className="swipe-row" style={{position:"relative",display:"flex",gap:"12px",overflowX:"auto",scrollSnapType:"x mandatory",overscrollBehaviorX:"contain",padding:"4px 9vw 12px",scrollPaddingInline:"9vw",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+      {loop.map((m,k)=>{
+        const thumb=m.thumbnail||m.imgs?.[0]?.src||m.categories?.[0]?.imgs?.[0]?.src||m.categories?.[0]?.subcategories?.[0]?.imgs?.[0]?.src||null;
+        return(<button key={k} onClick={()=>onOpen(m)} aria-label={`Open ${m.label}`} tabIndex={k>=n&&k<2*n?0:-1} aria-hidden={k>=n&&k<2*n?undefined:true} style={{flex:"0 0 82vw",maxWidth:360,scrollSnapAlign:"center",textAlign:"left",background:"rgba(12,12,22,.96)",border:`1px solid ${m.catHex}44`,borderRadius:"18px",overflow:"hidden",padding:0,cursor:"pointer",display:"flex",flexDirection:"column"}}>
+          <div style={{width:"100%",aspectRatio:"16/10",background:"rgba(255,255,255,.04)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
+            {thumb?<img src={thumb} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:"2.2rem"}}>{m.icon}</span>}
+          </div>
+          <div style={{padding:"1rem 1.1rem 1.2rem",flex:1}}>
+            <div style={{fontSize:".58rem",color:m.catHex,fontFamily:TK.mono,letterSpacing:".18em",marginBottom:".4rem"}}>{m.catLabel.toUpperCase()}</div>
+            <div style={{fontSize:"1.05rem",fontWeight:700,color:"#e8e8f0",marginBottom:".45rem"}}>{m.label}</div>
+            <div style={{fontSize:".8rem",color:TK.tx.mid,lineHeight:1.55,marginBottom:".8rem",display:"-webkit-box",WebkitLineClamp:4,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.cardDesc||m.desc||m.type}</div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:".3rem"}}>
+              {(m.tags||[]).slice(0,3).map(tg=><span key={tg} style={{fontSize:".6rem",padding:".18rem .5rem",background:`${m.catHex}18`,border:`1px solid ${m.catHex}38`,borderRadius:"5px",color:m.catHex,fontFamily:TK.mono}}>{tg}</span>)}
+              {(m.tags||[]).length>3&&<span style={{fontSize:".6rem",padding:".18rem .5rem",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.14)",borderRadius:"5px",color:TK.tx.mid,fontFamily:TK.mono}}>+{m.tags.length-3}</span>}
+            </div>
+          </div>
+        </button>);
+      })}
+    </div>
+    <div style={{display:"flex",justifyContent:"center",marginTop:".6rem"}}>
+      {items.map((m,i)=><button key={m.id} onClick={()=>goTo(i)} aria-label={`Go to ${m.label}`} style={{width:24,height:44,display:"flex",alignItems:"center",justifyContent:"center",background:"none",border:"none",padding:0,cursor:"pointer"}}><span style={{width:i===idx?18:7,height:7,borderRadius:"100px",background:i===idx?m.catHex:"rgba(255,255,255,.22)",transition:"width .25s ease,background-color .25s ease"}}/></button>)}
+    </div>
+  </div>);
+}
+export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
   const items=featuredProjects();
+  const phone=useMedia("(max-width:640px)");
   const[idx,setIdx]=useState(0);
   const[hoverIdx,setHoverIdx]=useState(null);
   const wheelLock=useRef(false);
   const reduce=typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if(!items.length)return null;
+  if(swipeOnMobile&&phone)return <SwipeCarousel items={items} onOpen={onOpen}/>;
   const n=items.length;
   const go=d=>setIdx(i=>(i+d+n)%n);
   const onWheel=e=>{
@@ -1759,9 +1837,9 @@ export function FeaturedCarousel({onOpen,big}){
     go(d>0?1:-1);
     setTimeout(()=>{wheelLock.current=false;},420);
   };
-  const cardW=big?"clamp(280px,42vw,460px)":"clamp(200px,26vw,300px)";
+  const cardW=big?"clamp(280px,42vw,460px)":"clamp(250px,22vw,360px)";
   return(<div style={{position:"relative",width:"100%"}}>
-    <div onWheel={onWheel} style={{position:"relative",height:big?"clamp(430px,58vh,540px)":"clamp(351px,45vh,423px)",margin:"0 max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"hidden",boxSizing:"border-box"}}>
+    <div onWheel={onWheel} style={{position:"relative",height:big?"clamp(430px,58vh,540px)":"clamp(430px,52vh,520px)",margin:"0 max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"hidden",boxSizing:"border-box"}}>
       {items.map((m,i)=>{
         let off=i-idx;if(off>n/2)off-=n;if(off<-n/2)off+=n;
         const abs=Math.abs(off),center=off===0;
@@ -1769,22 +1847,22 @@ export function FeaturedCarousel({onOpen,big}){
         const thumb=m.thumbnail||m.imgs?.[0]?.src||m.categories?.[0]?.imgs?.[0]?.src||m.categories?.[0]?.subcategories?.[0]?.imgs?.[0]?.src||null;
         const style=reduce
           ? {opacity:center?1:0,pointerEvents:center?"auto":"none",transform:"none"}
-          : {transform:`translateX(${off*CF.sideX}%) scale(${center?1:Math.pow(CF.sideScale,abs)*(hovered?1.08:1)}) rotateY(${-off*CF.sideRot}deg) translateY(${hovered?-8:0}px)`,
-             opacity:center?1:hovered?.85:abs===1?CF.sideOp:CF.farOp,
+          : {transform:`translateX(${off*CF.sideX}%) scale(${center?1:Math.pow(CF.sideScale,abs)}) rotateY(${-off*CF.sideRot}deg) `,
+             opacity:center?1:abs===1?CF.sideOp:CF.farOp,
              zIndex:20-abs,
              pointerEvents:abs>1?"none":"auto",
-             filter:center?"none":`blur(${hovered?0:abs*0.9}px)`};
-        return(<button key={m.id} onClick={()=>center?onOpen(m):setIdx(i)} onMouseEnter={()=>setHoverIdx(i)} onMouseLeave={()=>setHoverIdx(h=>h===i?null:h)} aria-label={center?`Open ${m.label}`:`Show ${m.label}`} style={{position:"absolute",width:cardW,textAlign:"left",background:"rgba(12,12,22,.96)",border:`1px solid ${m.catHex}${hovered?"88":"44"}`,borderRadius:"18px",overflow:"hidden",cursor:"pointer",padding:0,boxShadow:center?`0 30px 70px rgba(0,0,0,.7),0 0 40px ${m.catHex}1f`:hovered?`0 20px 50px rgba(0,0,0,.65),0 0 30px ${m.catHex}2a`:"0 16px 40px rgba(0,0,0,.6)",transition:"transform .4s cubic-bezier(.2,.9,.3,1),opacity .35s ease,filter .35s ease,box-shadow .35s ease,border-color .35s ease",...style}}>
-          <div style={{height:4,background:`linear-gradient(90deg,${m.catHex},${m.catHex}55)`}}/>
+             filter:"none"};
+        return(<button key={m.id} onClick={()=>center?onOpen(m):setIdx(i)} onMouseEnter={()=>setHoverIdx(i)} onMouseLeave={()=>setHoverIdx(h=>h===i?null:h)} aria-label={center?`Open ${m.label}`:`Show ${m.label}`} style={{position:"absolute",width:cardW,textAlign:"left",background:"#0d0d18",border:`1px solid ${m.catHex}${hovered?"88":"44"}`,borderRadius:"18px",overflow:"hidden",cursor:"pointer",padding:0,boxShadow:hovered?`0 20px 50px rgba(0,0,0,.6),0 0 0 1px ${m.catHex}88,0 0 28px ${m.catHex}40`:center?"0 30px 70px rgba(0,0,0,.7)":"0 16px 40px rgba(0,0,0,.6)",transition:"transform .28s cubic-bezier(.2,.9,.3,1),opacity .25s ease,box-shadow .2s ease,border-color .2s ease",...style}}>
           <div style={{width:"100%",aspectRatio:"16/10",background:"rgba(255,255,255,.04)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
             {thumb?<img src={thumb} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span style={{fontSize:"2.2rem"}}>{m.icon}</span>}
           </div>
           <div style={{padding:big?"1.15rem 1.3rem 1.4rem":"1rem 1.15rem 1.25rem"}}>
             <div style={{fontSize:".58rem",color:m.catHex,fontFamily:TK.mono,letterSpacing:".18em",marginBottom:".4rem"}}>{m.catLabel.toUpperCase()}</div>
             <div style={{fontSize:big?"1.1rem":".98rem",fontWeight:700,color:"#e8e8f0",marginBottom:".45rem"}}>{m.label}</div>
-            <div style={{fontSize:".76rem",color:TK.tx.mid,lineHeight:1.55,marginBottom:".8rem",display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.desc||m.type}</div>
+            <div style={{fontSize:".76rem",color:TK.tx.mid,lineHeight:1.55,marginBottom:".8rem",display:"-webkit-box",WebkitLineClamp:4,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.cardDesc||m.desc||m.type}</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:".3rem"}}>
-              {(m.tags||[]).slice(0,4).map(tg=><span key={tg} style={{fontSize:".58rem",padding:".18rem .5rem",background:`${m.catHex}18`,border:`1px solid ${m.catHex}38`,borderRadius:"5px",color:m.catHex,fontFamily:TK.mono}}>{tg}</span>)}
+              {(m.tags||[]).slice(0,3).map(tg=><span key={tg} style={{fontSize:".58rem",padding:".18rem .5rem",background:`${m.catHex}18`,border:`1px solid ${m.catHex}38`,borderRadius:"5px",color:m.catHex,fontFamily:TK.mono}}>{tg}</span>)}
+              {(m.tags||[]).length>3&&<span style={{fontSize:".58rem",padding:".18rem .5rem",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.14)",borderRadius:"5px",color:TK.tx.mid,fontFamily:TK.mono}}>+{m.tags.length-3}</span>}
             </div>
           </div>
         </button>);
@@ -1795,6 +1873,7 @@ export function FeaturedCarousel({onOpen,big}){
     <div style={{display:"flex",gap:".45rem",justifyContent:"center",marginTop:"1rem"}}>
       {items.map((m,i)=><button key={m.id} onClick={()=>setIdx(i)} aria-label={`Go to ${m.label}`} style={{width:i===idx?22:7,height:7,borderRadius:"100px",background:i===idx?m.catHex:"rgba(255,255,255,.22)",border:"none",cursor:"pointer",transition:"all .3s",padding:0}}/>)}
     </div>
+    <p style={{textAlign:"center",fontSize:".72rem",color:"rgba(232,232,240,.45)",margin:".8rem 0 0"}}>Click a project to see more details</p>
   </div>);
 }
 
@@ -1850,7 +1929,7 @@ export function QuickNav({open,onClose,onSelectProject,filter,onFilterChange,jum
   const actCat=cats.find(p=>p.id===active);
   const aC=actCat?.hex||STAR.hex;
   const pat=actCat?patFor(actCat.id,aC):{};
-  return(<div ref={dlgRef} role="dialog" aria-modal="true" aria-label="All projects" tabIndex={-1} className="qn-scroll" style={{position:"fixed",inset:0,zIndex:250,background:"rgba(5,5,13,.98)",backdropFilter:"blur(18px)",overflowY:"auto",animation:closing?"modalOut .38s ease forwards":"modalIn .4s cubic-bezier(.16,1,.3,1) both",fontFamily:TK.sans,outline:"none"}}>
+  return(<div ref={dlgRef} role="dialog" aria-modal="true" aria-label="All projects" tabIndex={-1} className="qn-scroll" style={{position:"fixed",inset:0,zIndex:250,background:"rgba(5,5,13,.98)",backdropFilter:"blur(18px)",overflowY:"auto",overflowX:"hidden",animation:closing?"modalOut .38s ease forwards":"modalIn .4s cubic-bezier(.16,1,.3,1) both",fontFamily:TK.sans,outline:"none"}}>
     <div style={{position:"fixed",inset:0,pointerEvents:"none",transition:"opacity .5s ease,background .5s ease",opacity:actCat?1:.5,background:actCat?`radial-gradient(ellipse at 50% 0%,${aC}1f,transparent 62%)`:"radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.03),transparent 62%)"}}/>
     <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:actCat?.6:.2,transition:"opacity .5s ease",...(actCat?pat:patFor("props",STAR.hex))}}/>
     <SpaceBg c={aC} fixed/>
@@ -1897,7 +1976,7 @@ export function QuickNav({open,onClose,onSelectProject,filter,onFilterChange,jum
               </div>
               <div style={{padding:"1rem 1.15rem 1.2rem"}}>
                 <div style={{fontSize:".95rem",fontWeight:700,color:"#e8e8f0",marginBottom:".35rem"}}>{m.label}</div>
-                <div style={{fontSize:".73rem",color:"rgba(232,232,240,.55)",lineHeight:1.55,marginBottom:".75rem",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.desc||m.type}</div>
+                <div style={{fontSize:".73rem",color:"rgba(232,232,240,.55)",lineHeight:1.55,marginBottom:".75rem",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.cardDesc||m.desc||m.type}</div>
                 <div style={{display:"flex",flexWrap:"wrap",gap:".32rem"}}>
                   {(m.tags||[]).slice(0,4).map(tg=><span key={tg} style={{fontSize:".6rem",padding:".2rem .5rem",background:`${m.hex}14`,border:`1px solid ${m.hex}33`,borderRadius:"5px",color:m.hex,fontFamily:"'JetBrains Mono',monospace"}}>{tg}</span>)}
                 </div>
@@ -1917,7 +1996,7 @@ export function QuickNav({open,onClose,onSelectProject,filter,onFilterChange,jum
                 </div>
                 <div style={{padding:"1rem 1.15rem 1.2rem"}}>
                   <div style={{fontSize:".95rem",fontWeight:700,color:"#e8e8f0",marginBottom:".35rem"}}>{m.label}</div>
-                  <div style={{fontSize:".73rem",color:"rgba(232,232,240,.55)",lineHeight:1.55,marginBottom:".75rem",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.desc||m.type}</div>
+                  <div style={{fontSize:".73rem",color:"rgba(232,232,240,.55)",lineHeight:1.55,marginBottom:".75rem",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{m.cardDesc||m.desc||m.type}</div>
                   <div style={{display:"flex",flexWrap:"wrap",gap:".32rem"}}>
                     {(m.tags||[]).slice(0,4).map(tg=><span key={tg} style={{fontSize:".6rem",padding:".2rem .5rem",background:`${m.hex}14`,border:`1px solid ${m.hex}33`,borderRadius:"5px",color:m.hex,fontFamily:"'JetBrains Mono',monospace"}}>{tg}</span>)}
                   </div>
@@ -2201,7 +2280,18 @@ function SolarScene({onStarClick,onMoonClick,onEnterPlanet,onExitPlanet,onHoverM
 export default function Portfolio(){
   const navigate=useNavigate();
   const[activePlanetId,setActivePlanetId]=useState(null);
-  const[panelData,setPanelData]=useState(null);
+  const[searchParams,setSearchParams]=useSearchParams();
+  const[panelData,setPanelData]=useState(()=>{
+    const id=searchParams.get("project");
+    const m=id&&PLANETS.flatMap(p=>p.moons).find(m=>m.id===id);
+    return m?{type:"project",project:m}:null;
+  });
+  // Keep ?project=<id> in the address bar in sync with the open project, so the link can be shared.
+  useEffect(()=>{
+    const id=panelData?.type==="project"?panelData.project.id:null;
+    if((searchParams.get("project")||null)===id)return;
+    setSearchParams(id?{project:id}:{},{replace:true});
+  },[panelData]);
   const[warp,setWarp]=useState(false);
   const[hovMoon,setHovMoon]=useState({data:null,x:0,y:0});
   const[showNavHint,setShowNavHint]=useState(true);
