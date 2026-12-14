@@ -10,6 +10,8 @@ import {
   TechGrid,
   ExperienceGrid,
   renderBold,
+  gh,
+  rs,
 } from "../Portfolio";
 
 // Static-first landing at "/". No 3D, no Three.js — that lives at /explore.
@@ -134,7 +136,7 @@ export default function Landing() {
                   }}
                 >
                   <img
-                    src="https://raw.githubusercontent.com/CompCube/Interactive-Porfolio/main/portfolio-media/profile_picture.png"
+                    {...rs(gh("profile_picture.png"), "(max-width:860px) 80vw, 420px")}
                     alt="Jordi Altisèn"
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                     onError={(e) => {
