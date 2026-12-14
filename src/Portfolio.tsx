@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback, createContext, useContext } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { createPortal } from "react-dom";
 import {gd,GH_USER,GH_REPO,GH_BRANCH,ghRaw,SRCSET,gh,rs,CARD_SIZES,WIDE_SIZES,TARGET_DATE,bgEnv,bgTeal,bgBlue,bgSH,bgIM,bgN,bg0,bg1,bg2,HE_CATEGORIES,STAR,CP_CATEGORIES,PLANETS,lightenHex,ALL_ITEMS,TK,FEATURED_IDS,ALL_PROJECTS_ORDER} from "./data/projects";
 export {STAR,PLANETS,TK,gh,rs} from "./data/projects";
 const LANGS=["ca","es","en"];
@@ -45,7 +46,10 @@ function Countdown({targetDate,c}){
   </div>);
 }
 
-function Lightbox({imgs,idx,onIdx,onClose}){
+// Rendered into <body> so it always covers the whole screen, even when opened from an animated
+// (transformed) section, where position:fixed would otherwise be relative to that section.
+function Lightbox(props){return createPortal(<LightboxView {...props}/>,document.body);}
+function LightboxView({imgs,idx,onIdx,onClose}){
   const cur=imgs[idx]||imgs[0];
   const[zoom,setZoom]=useState(1);
   const[pos,setPos]=useState({x:0,y:0});

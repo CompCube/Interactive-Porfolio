@@ -41,7 +41,7 @@ for (const file of files) {
       const rw = Math.min(w, meta.width);
       if (await newer(file, target)) {
         await mkdir(path.dirname(target), { recursive: true });
-        await sharp(file).resize({ width: rw, withoutEnlargement: true }).webp({ quality: 82, effort: 5 }).toFile(target);
+        await sharp(file).resize({ width: rw, withoutEnlargement: true }).webp({ quality: 92, effort: 5 }).toFile(target);
         made++;
       }
       done.push(rw);
