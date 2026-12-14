@@ -1847,7 +1847,7 @@ export function FeaturedCarousel({onOpen,big,swipeOnMobile}){
   };
   const cardW=big?"clamp(280px,42vw,460px)":"clamp(250px,22vw,360px)";
   return(<div style={{position:"relative",width:"100%"}}>
-    <div ref={stageRef} onWheel={onWheel} style={{position:"relative",height:cardH?cardH+72:big?"calc(clamp(430px,58vh,540px) + 64px)":"calc(clamp(430px,52vh,520px) + 64px)",margin:"-32px max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"hidden",boxSizing:"border-box"}}>
+    <div ref={stageRef} onWheel={onWheel} style={{position:"relative",height:cardH?cardH+72:big?"calc(clamp(430px,58vh,540px) + 64px)":"calc(clamp(430px,52vh,520px) + 64px)",margin:"-32px max(-60px,-4vw)",padding:"0 min(60px,4vw)",display:"flex",alignItems:"center",justifyContent:"center",perspective:"1400px",overflow:"visible",boxSizing:"border-box"}}>
       {items.map((m,i)=>{
         let off=i-idx;if(off>n/2)off-=n;if(off<-n/2)off+=n;
         const abs=Math.abs(off),center=off===0;
