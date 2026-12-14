@@ -1197,7 +1197,7 @@ export function QuickNav({open,onClose,onSelectProject,filter,onFilterChange,jum
           <div style={{fontSize:"clamp(1.2rem,2.4vw,1.7rem)",fontWeight:700,color:"#e8e8f0",marginBottom:".4rem"}}>Featured Projects</div>
           <div style={{fontSize:".64rem",color:TK.tx.lo,fontFamily:TK.mono,letterSpacing:".24em"}}>THE WORK THAT BEST REPRESENTS ME</div>
         </div>
-        <FeaturedCarousel big onOpen={onSelectProject}/>
+        <FeaturedCarousel big swipeOnMobile onOpen={onSelectProject}/>
         <div style={{display:"flex",alignItems:"center",gap:"1rem",margin:"3rem 0 0"}}>
           <div style={{flex:1,height:1,background:"rgba(255,255,255,.09)"}}/>
           <div ref={gridRef} style={{fontSize:".64rem",color:TK.tx.lo,fontFamily:TK.mono,letterSpacing:".24em",whiteSpace:"nowrap",scrollMarginTop:"120px"}}>ALL PROJECTS</div>
